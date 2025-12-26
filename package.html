@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grindstone Travel</title>
+     <link rel="icon" type="image/x-icon" href="/logo.png">
+    <link rel="stylesheet" href="package.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+   
+</head>
+<body>
+    <!-- Package Modal -->
+    <div class="package-modal" id="packageModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div class="toast-content">
+            <h4>Added to Cart</h4>
+            <p id="toast-message">Item successfully added to your cart</p>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+          <i class="fas fa-plane logo-icon"></i> Grindstone
+        </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="service.html" class="nav-link">Services</a></li>
+                <!-- <li><a href="destination.html" class="nav-link">Destinations</a></li> -->
+                <li><a href="package.html" class="nav-link active">Packages</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                
+                <!-- Navbar Icons -->
+                <div class="nav-icons">
+                    <div class="nav-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                        
+                        <!-- Cart Dropdown -->
+                        <div class="cart-dropdown" id="cartDropdown">
+                            <div class="cart-header">
+                                <h3>Your Cart</h3>
+                                <button class="btn-secondary" id="closeCart" style="padding: 8px 16px; font-size: 12px;">Close</button>
+                            </div>
+                            
+                            <div class="cart-items" id="cartItems">
+                                <!-- Cart items will be added here dynamically -->
+                                <div class="empty-cart-message" style="text-align: center; color: var(--gray); padding: 30px 0;">
+                                    <i class="fas fa-shopping-cart" style="font-size: 40px; margin-bottom: 15px; opacity: 0.3;"></i>
+                                    <p>Your cart is empty</p>
+                                </div>
+                            </div>
+                            
+                            <div class="cart-total">
+                                <span>Total:</span>
+                                <span class="amount" id="cartTotal">$0</span>
+                            </div>
+                            
+                            <div class="cart-actions">
+                                <button class="btn btn-secondary" id="viewCart">View Cart</button>
+                                <button class="btn btn-primary" id="checkoutBtn">Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-icon" id="profileIcon">
+                        <i class="fas fa-user-circle"></i>
+                        
+                        <!-- Profile Dropdown -->
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-header">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Avatar" class="profile-avatar" id="userAvatar">
+                                <div class="profile-info">
+                                    <h4 id="userName">Alex Johnson</h4>
+                                    <p id="userEmail">alex@example.com</p>
+                                </div>
+                            </div>
+                            
+                            <ul class="profile-menu">
+                                <li><a href="#"><i class="fas fa-user"></i> My Profile</a></li>
+                                <li><a href="#"><i class="fas fa-history"></i> Booking History</a></li>
+                                <li><a href="#"><i class="fas fa-heart"></i> Wishlist</a></li>
+                                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                            </ul>
+                            
+                            <button class="logout-btn" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Packages Hero -->
+    <section class="packages-hero">
+        <div class="container">
+            <div class="packages-hero-content">
+                <h1 class="packages-hero-title">Our Travel <span>Packages</span></h1>
+                <p class="packages-hero-text">
+                    Choose the Perfect Package for Your Next Adventure. Discover carefully designed travel packages that combine comfort, value, and unforgettable experiences.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Package Categories -->
+    <section style="padding-top: 60px; padding-bottom: 30px;">
+        <div class="container">
+            <div class="categories-section">
+                <h3 class="categories-title">
+                    <i class="fas fa-filter"></i> Filter by Category
+                </h3>
+                <div class="categories-options">
+                    <button class="category-btn active" data-category="all">All Packages</button>
+                    <button class="category-btn" data-category="honeymoon">Honeymoon</button>
+                    <button class="category-btn" data-category="family">Family Tours</button>
+                    <button class="category-btn" data-category="adventure">Adventure Trips</button>
+                    <button class="category-btn" data-category="international">International Tours</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Grid -->
+    <section style="padding-top: 0;">
+        <div class="container">
+            <div class="packages-grid" id="packagesGrid">
+                <!-- Package 1: Dubai Getaway -->
+                <div class="package-card" data-category="international">
+                    <div class="package-emoji">🌴</div>
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Dubai Getaway" class="package-image">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <h3 class="package-title">Dubai Getaway</h3>
+                            <div class="package-duration">
+                                <i class="fas fa-clock"></i> 5 Days / 4 Nights
+                            </div>
+                        </div>
+                        
+                        <div class="package-includes">
+                            <h4 class="includes-title">Includes:</h4>
+                            <ul class="includes-list">
+                                <li>Flight</li>
+                                <li>Hotel Accommodation</li>
+                                <li>City Tour</li>
+                                <li>Desert Safari</li>
+                                <li>Daily Breakfast</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="package-footer">
+                            <div class="package-price">From $699</div>
+                            <div class="package-actions">
+                                <button class="btn btn-secondary view-details-btn" data-id="1">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                                <button class="btn btn-primary book-now-btn" data-id="1" data-name="Dubai Getaway" data-price="699">
+                                    <i class="fas fa-calendar-check"></i> Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Package 2: Hunza Valley Tour -->
+                <div class="package-card" data-category="adventure">
+                    <div class="package-emoji">🏔️</div>
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/d5/1c/94/passu-valley-hunza-valley.jpg?w=1200&h=-1&s=1" alt="Hunza Valley Tour" class="package-image">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <h3 class="package-title">Hunza Valley Tour</h3>
+                            <div class="package-duration">
+                                <i class="fas fa-clock"></i> 7 Days / 6 Nights
+                            </div>
+                        </div>
+                        
+                        <div class="package-includes">
+                            <h4 class="includes-title">Includes:</h4>
+                            <ul class="includes-list">
+                                <li>Transportation</li>
+                                <li>Hotel Accommodation</li>
+                                <li>Guided Sightseeing</li>
+                                <li>All Meals</li>
+                                <li>Trekking Guide</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="package-footer">
+                            <div class="package-price">From $350</div>
+                            <div class="package-actions">
+                                <button class="btn btn-secondary view-details-btn" data-id="2">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                                <button class="btn btn-primary book-now-btn" data-id="2" data-name="Hunza Valley Tour" data-price="85000">
+                                    <i class="fas fa-calendar-check"></i> Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Package 3: Bali Honeymoon Package -->
+                <div class="package-card" data-category="honeymoon">
+                    <div class="package-emoji">🌊</div>
+                    <img src="https://www.telegraph.co.uk/content/dam/Travel/hotels/asia/indonesia/bali/como-shambhala-bali-villa2.jpg?imwidth=640" alt="Bali Honeymoon Package" class="package-image">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <h3 class="package-title">Bali Honeymoon Package</h3>
+                            <div class="package-duration">
+                                <i class="fas fa-clock"></i> 6 Days / 5 Nights
+                            </div>
+                        </div>
+                        
+                        <div class="package-includes">
+                            <h4 class="includes-title">Includes:</h4>
+                            <ul class="includes-list">
+                                <li>Luxury Resort Stay</li>
+                                <li>Sightseeing Tours</li>
+                                <li>Airport Transfers</li>
+                                <li>Romantic Dinner</li>
+                                <li>Spa Session</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="package-footer">
+                            <div class="package-price">From $899</div>
+                            <div class="package-actions">
+                                <button class="btn btn-secondary view-details-btn" data-id="3">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                                <button class="btn btn-primary book-now-btn" data-id="3" data-name="Bali Honeymoon Package" data-price="899">
+                                    <i class="fas fa-calendar-check"></i> Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Package 4: Turkey Explorer -->
+                <div class="package-card" data-category="international">
+                    <div class="package-emoji">🕌</div>
+                    <img src="https://www.iroamly.com/images/weather-in-turkey-cover.webp" alt="Turkey Explorer" class="package-image">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <h3 class="package-title">Turkey Explorer</h3>
+                            <div class="package-duration">
+                                <i class="fas fa-clock"></i> 8 Days / 7 Nights
+                            </div>
+                        </div>
+                        
+                        <div class="package-includes">
+                            <h4 class="includes-title">Includes:</h4>
+                            <ul class="includes-list">
+                                <li>Flights</li>
+                                <li>Hotel Accommodation</li>
+                                <li>Guided Tours</li>
+                                <li>Daily Breakfast</li>
+                                <li>Bosphorus Cruise</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="package-footer">
+                            <div class="package-price">From $1,199</div>
+                            <div class="package-actions">
+                                <button class="btn btn-secondary view-details-btn" data-id="4">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                                <button class="btn btn-primary book-now-btn" data-id="4" data-name="Turkey Explorer" data-price="1199">
+                                    <i class="fas fa-calendar-check"></i> Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Package 5: Malaysia Family Tour -->
+                <div class="package-card" data-category="family">
+                    <div class="package-emoji">🏝️</div>
+                    <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1464&q=80" alt="Malaysia Family Tour" class="package-image">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <h3 class="package-title">Malaysia Family Tour</h3>
+                            <div class="package-duration">
+                                <i class="fas fa-clock"></i> 8 Days / 7 Nights
+                            </div>
+                        </div>
+                        
+                        <div class="package-includes">
+                            <h4 class="includes-title">Includes:</h4>
+                            <ul class="includes-list">
+                                <li>Flights & Transfers</li>
+                                <li>Family-friendly Hotels</li>
+                                <li>Theme Park Tickets</li>
+                                <li>City Tours</li>
+                                <li>All Meals</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="package-footer">
+                            <div class="package-price">From $799</div>
+                            <div class="package-actions">
+                                <button class="btn btn-secondary view-details-btn" data-id="5">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                                <button class="btn btn-primary book-now-btn" data-id="5" data-name="Malaysia Family Tour" data-price="799">
+                                    <i class="fas fa-calendar-check"></i> Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Package 6: Switzerland Adventure -->
+                <div class="package-card" data-category="adventure">
+                    <div class="package-emoji">❄️</div>
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Switzerland Adventure" class="package-image">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <h3 class="package-title">Switzerland Adventure</h3>
+                            <div class="package-duration">
+                                <i class="fas fa-clock"></i> 10 Days / 9 Nights
+                            </div>
+                        </div>
+                        
+                        <div class="package-includes">
+                            <h4 class="includes-title">Includes:</h4>
+                            <ul class="includes-list">
+                                <li>Flights & Train Pass</li>
+                                <li>Mountain Lodge Stays</li>
+                                <li>Ski Equipment Rental</li>
+                                <li>Guided Hiking Tours</li>
+                                <li>Daily Breakfast & Dinner</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="package-footer">
+                            <div class="package-price">From $1,499</div>
+                            <div class="package-actions">
+                                <button class="btn btn-secondary view-details-btn" data-id="6">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                                <button class="btn btn-primary book-now-btn" data-id="6" data-name="Switzerland Adventure" data-price="1499">
+                                    <i class="fas fa-calendar-check"></i> Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What's Included Section -->
+    <section style="padding-top: 0;">
+        <div class="container">
+            <div class="included-section">
+                <div class="section-header">
+                    <span class="section-label">What's Included</span>
+                    <h2 class="section-title">What You Get With Every Package</h2>
+                    <p class="section-subtitle">
+                        We ensure every travel package provides comprehensive services for a hassle-free and memorable experience.
+                    </p>
+                </div>
+                
+                <div class="included-grid">
+                    <div class="included-item">
+                        <div class="included-icon">
+                            <i class="fas fa-bed"></i>
+                        </div>
+                        <div class="included-content">
+                            <h3>Comfortable Accommodation</h3>
+                            <p>Carefully selected hotels and resorts for a comfortable stay, ranging from budget-friendly to luxury options.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="included-item">
+                        <div class="included-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <div class="included-content">
+                            <h3>Guided Tours & Sightseeing</h3>
+                            <p>Expert-led tours to major attractions and hidden gems with insightful commentary and historical context.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="included-item">
+                        <div class="included-icon">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <div class="included-content">
+                            <h3>Transportation</h3>
+                            <p>Seamless transfers between airports, hotels, and attractions with comfortable, reliable vehicles.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="included-item">
+                        <div class="included-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="included-content">
+                            <h3>Customer Support</h3>
+                            <p>24/7 assistance throughout your journey for any questions, changes, or emergencies that may arise.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <a href="index.html" class="logo" style="margin-bottom: 25px; display: inline-block;">
+                        <i class="fas fa-mountain"></i> Grindstone
+                    </a>
+                    <p style="color: var(--gray); margin-bottom: 25px;">Making travel accessible, safe, and memorable for everyone since 2012.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="packages.html">Packages</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Popular Packages</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Dubai Getaway</a></li>
+                        <li><a href="#">Hunza Valley Tour</a></li>
+                        <li><a href="#">Bali Honeymoon</a></li>
+                        <li><a href="#">Turkey Explorer</a></li>
+                        <li><a href="#">Switzerland Adventure</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone-alt"></i> +1 (555) 123-4567</li>
+                        <li><i class="fab fa-whatsapp"></i> +1 (555) 987-6543</li>
+                        <li><i class="fas fa-envelope"></i> info@grindstone.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Adventure City, AC 12345</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Grindstone Travel. All rights reserved. | <a href="#" style="color: var(--primary-yellow);">Privacy Policy</a> | <a href="#" style="color: var(--primary-yellow);">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+  <script src="package.js"></script>
+</body>
+</html>

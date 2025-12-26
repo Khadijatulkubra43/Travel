@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grindstone | Travel Beyond Ordinary</title>
+    <link rel="icon" type="image/x-icon" href="/logo.png">
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <div class="toast-icon">
+        <i class="fas fa-check"></i>
+      </div>
+      <div class="toast-content">
+        <h4>Added to Cart</h4>
+        <p id="toast-message">Item successfully added to your cart</p>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="container header-container">
+        <a href="index.html" class="logo">
+          <i class="fas fa-plane logo-icon"></i> Grindstone
+        </a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="service.html" class="nav-link">Services</a></li>
+          <!-- <li><a href="destination.html" class="nav-link">Destinations</a></li> -->
+          <li><a href="package.html" class="nav-link">Packages</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+
+          <!-- Navbar Icons -->
+          <div class="nav-icons">
+            <div class="nav-icon" id="cartIcon">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count" id="cartCount">0</span>
+
+              <!-- Cart Dropdown -->
+              <div class="cart-dropdown" id="cartDropdown">
+                <div class="cart-header">
+                  <h3>Your Cart</h3>
+                  <button
+                    class="btn-secondary"
+                    id="closeCart"
+                    style="padding: 8px 16px; font-size: 12px"
+                  >
+                    Close
+                  </button>
+                </div>
+
+                <div class="cart-items" id="cartItems">
+                  <!-- Cart items will be added here dynamically -->
+                  <div
+                    class="empty-cart-message"
+                    style="
+                      text-align: center;
+                      color: var(--gray);
+                      padding: 30px 0;
+                    "
+                  >
+                    <i
+                      class="fas fa-shopping-cart"
+                      style="font-size: 40px; margin-bottom: 15px; opacity: 0.3"
+                    ></i>
+                    <p>Your cart is empty</p>
+                  </div>
+                </div>
+
+                <div class="cart-total">
+                  <span>Total:</span>
+                  <span class="amount" id="cartTotal">$0</span>
+                </div>
+
+                <div class="cart-actions">
+                  <button class="btn btn-secondary" id="viewCart">
+                    View Cart
+                  </button>
+                  <button class="btn btn-primary" id="checkoutBtn">
+                    Checkout
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="nav-icon" id="profileIcon">
+              <i class="fas fa-user-circle"></i>
+
+              <!-- Profile Dropdown -->
+              <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-header">
+                  <img
+                    src="https://randomuser.me/api/portraits/men/32.jpg"
+                    alt="User Avatar"
+                    class="profile-avatar"
+                    id="userAvatar"
+                  />
+                  <div class="profile-info">
+                    <h4 id="userName">Alex Johnson</h4>
+                    <p id="userEmail">alex@example.com</p>
+                  </div>
+                </div>
+
+                <ul class="profile-menu">
+                  <li>
+                    <a href="#"><i class="fas fa-user"></i> My Profile</a>
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><i class="fas fa-history"></i> Booking History</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#"><i class="fas fa-heart"></i> Wishlist</a>
+                  </li>
+                  <li>
+                    <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                  </li>
+                </ul>
+
+                <button class="logout-btn" id="logoutBtn">
+                  <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+              </div>
+            </div>
+          </div>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fas fa-star"></i>
+            <span>Trusted by 10,000+ Travelers</span>
+          </div>
+
+          <h1 class="hero-title">
+            Explore the World with <span>Confidence</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Customized tours, unforgettable experiences, and affordable travel
+            packages tailored to your dreams. Discover the world on your terms
+            with Grindstone.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#packages" class="btn btn-primary">
+              <i class="fas fa-calendar-check"></i> Book Your Trip
+            </a>
+            <a href="#destinations" class="btn btn-secondary">
+              <i class="fas fa-map-marked-alt"></i> View Packages
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">About Us</div>
+          <h2 class="section-title">Your Trusted Travel Partner</h2>
+          <p class="section-subtitle">
+            With over a decade of experience creating memorable journeys
+          </p>
+        </div>
+
+        <div class="about-container">
+          <div>
+            <img
+              src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="Travel Experiences"
+              style="width: 100%; border-radius: var(--border-radius)"
+            />
+          </div>
+
+          <div>
+            <h3 style="font-size: 28px; margin-bottom: 20px">
+              Our Story & Mission
+            </h3>
+            <p style="margin-bottom: 20px; color: var(--gray)">
+              Founded in 2012, Grindstone was born from a simple idea: travel
+              should be accessible, authentic, and unforgettable for everyone.
+              We believe that exploring the world shouldn't be a luxury reserved
+              for the few.
+            </p>
+            <p style="margin-bottom: 30px; color: var(--gray)">
+              Our mission is to provide safe, affordable, and memorable travel
+              experiences that create lifelong memories. We connect travelers
+              with authentic local guides who know their destinations
+              intimately.
+            </p>
+
+            <div class="about-stats">
+              <div class="stat-card">
+                <div class="stat-number">12+</div>
+                <div class="stat-text">Years Experience</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">10K+</div>
+                <div class="stat-text">Happy Travelers</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-text">Destinations</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-text">Customer Support</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinations -->
+    <section class="destinations" id="destinations">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Destinations</div>
+          <h2 class="section-title">Popular Destinations</h2>
+          <p class="section-subtitle">
+            Discover the world's most breathtaking places with our curated
+            selection
+          </p>
+        </div>
+
+        <div class="destinations-grid">
+          <div class="destination-card">
+            <img
+              src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="Dubai"
+              class="destination-image"
+            />
+            <button
+              class="add-to-cart-btn"
+              data-id="1"
+              data-name="Dubai Adventure"
+              data-price="899"
+              data-image="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+            >
+              <i class="fas fa-cart-plus"></i>
+            </button>
+            <div class="destination-content">
+              <span class="destination-tag">Luxury</span>
+              <h3>Dubai Adventure</h3>
+              <p>
+                Experience luxury, innovation, and cultural fusion in the City
+                of Gold.
+              </p>
+              <div
+                style="
+                  margin-top: 20px;
+                  color: var(--primary-yellow);
+                  font-weight: 600;
+                "
+              >
+                $899
+              </div>
+            </div>
+          </div>
+
+          <div class="destination-card">
+            <img
+              src="https://www.iroamly.com/images/weather-in-turkey-cover.webp"
+              alt="Turkey"
+              class="destination-image"
+            />
+            <button
+              class="add-to-cart-btn"
+              data-id="2"
+              data-name="Turkey Cultural Tour"
+              data-price="1199"
+              data-image="https://images.unsplash.com/photo-1524231757912-21f4d509b0f3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80"
+            >
+              <i class="fas fa-cart-plus"></i>
+            </button>
+            <div class="destination-content">
+              <span class="destination-tag">Cultural</span>
+              <h3>Turkey Cultural Tour</h3>
+              <p>
+                Where East meets West with stunning architecture and rich
+                history.
+              </p>
+              <div
+                style="
+                  margin-top: 20px;
+                  color: var(--primary-yellow);
+                  font-weight: 600;
+                "
+              >
+                $1,199
+              </div>
+            </div>
+          </div>
+
+          <div class="destination-card">
+            <img
+              src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1464&q=80"
+              alt="Malaysia"
+              class="destination-image"
+            />
+            <button
+              class="add-to-cart-btn"
+              data-id="3"
+              data-name="Malaysia Tropical Escape"
+              data-price="749"
+              data-image="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1464&q=80"
+            >
+              <i class="fas fa-cart-plus"></i>
+            </button>
+            <div class="destination-content">
+              <span class="destination-tag">Tropical</span>
+              <h3>Malaysia Tropical Escape</h3>
+              <p>
+                Tropical rainforests, stunning islands, and vibrant cultural
+                mix.
+              </p>
+              <div
+                style="
+                  margin-top: 20px;
+                  color: var(--primary-yellow);
+                  font-weight: 600;
+                "
+              >
+                $749
+              </div>
+            </div>
+          </div>
+
+          <div class="destination-card">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Hunza-city.jpg/1200px-Hunza-city.jpg"
+              alt="Hunza Valley"
+              class="destination-image"
+            />
+            <button
+              class="add-to-cart-btn"
+              data-id="4"
+              data-name="Hunza Valley Trek"
+              data-price="699"
+              data-image="https://images.unsplash.com/photo-1564574662336-88c9f5a6c8d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+            >
+              <i class="fas fa-cart-plus"></i>
+            </button>
+            <div class="destination-content">
+              <span class="destination-tag">Adventure</span>
+              <h3>Hunza Valley Trek</h3>
+              <p>
+                Majestic mountains, crystal clear lakes, and breathtaking
+                landscapes.
+              </p>
+              <div
+                style="
+                  margin-top: 20px;
+                  color: var(--primary-yellow);
+                  font-weight: 600;
+                "
+              >
+                $699
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages -->
+    <section class="packages" id="packages">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Packages</div>
+          <h2 class="section-title">Travel Packages</h2>
+          <p class="section-subtitle">
+            Find the perfect travel package for your next adventure
+          </p>
+        </div>
+
+        <div class="packages-grid">
+          <div class="package-card">
+            <div class="package-header">
+              <h3 class="package-title">Honeymoon Package</h3>
+              <div class="package-duration">7 Days / 6 Nights</div>
+              <div class="package-price">$1,299 <span>per person</span></div>
+            </div>
+
+            <ul class="package-features">
+              <li>Luxury accommodation with ocean view</li>
+              <li>Private romantic dinners on the beach</li>
+              <li>Spa treatments for couples</li>
+              <li>Private tour guide</li>
+              <li>All transportation included</li>
+            </ul>
+
+            <div style="display: flex; gap: 15px; margin-top: 20px">
+              <button
+                class="btn btn-primary add-package-btn"
+                style="flex: 1"
+                data-id="5"
+                data-name="Honeymoon Package"
+                data-price="1299"
+              >
+                <i class="fas fa-shopping-cart"></i> Add to Cart
+              </button>
+              <a href="#contact" class="btn btn-secondary" style="flex: 1">
+                <i class="fas fa-info-circle"></i> Details
+              </a>
+            </div>
+          </div>
+
+          <div class="package-card">
+            <div class="package-header">
+              <h3 class="package-title">Family Adventure</h3>
+              <div class="package-duration">10 Days / 9 Nights</div>
+              <div class="package-price">$2,499 <span>for family</span></div>
+            </div>
+
+            <ul class="package-features">
+              <li>Family-friendly accommodations</li>
+              <li>Theme park and zoo tickets</li>
+              <li>Kid-friendly activities</li>
+              <li>Private family tour guide</li>
+              <li>All meals included</li>
+            </ul>
+
+            <div style="display: flex; gap: 15px; margin-top: 20px">
+              <button
+                class="btn btn-primary add-package-btn"
+                style="flex: 1"
+                data-id="6"
+                data-name="Family Adventure"
+                data-price="2499"
+              >
+                <i class="fas fa-shopping-cart"></i> Add to Cart
+              </button>
+              <a href="#contact" class="btn btn-secondary" style="flex: 1">
+                <i class="fas fa-info-circle"></i> Details
+              </a>
+            </div>
+          </div>
+
+          <div class="package-card">
+            <div class="package-header">
+              <h3 class="package-title">Luxury Getaway</h3>
+              <div class="package-duration">5 Days / 4 Nights</div>
+              <div class="package-price">$3,999 <span>all inclusive</span></div>
+            </div>
+
+            <ul class="package-features">
+              <li>5-star luxury hotel suite</li>
+              <li>Private chauffeur service</li>
+              <li>Exclusive premium access</li>
+              <li>Gourmet dining experiences</li>
+              <li>24/7 concierge service</li>
+            </ul>
+
+            <div style="display: flex; gap: 15px; margin-top: 20px">
+              <button
+                class="btn btn-primary add-package-btn"
+                style="flex: 1"
+                data-id="7"
+                data-name="Luxury Getaway"
+                data-price="3999"
+              >
+                <i class="fas fa-shopping-cart"></i> Add to Cart
+              </button>
+              <a href="#contact" class="btn btn-secondary" style="flex: 1">
+                <i class="fas fa-info-circle"></i> Details
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Why Choose Us</div>
+          <h2 class="section-title">Our Competitive Advantage</h2>
+          <p class="section-subtitle">
+            We make your travel experience seamless and memorable
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <h3>Expert Travel Guides</h3>
+            <p>
+              Our certified guides have extensive knowledge and local expertise
+              to enhance your travel experience.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-tags"></i>
+            </div>
+            <h3>Affordable Pricing</h3>
+            <p>
+              We offer competitive prices without compromising on quality or
+              experiences.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-headset"></i>
+            </div>
+            <h3>24/7 Customer Support</h3>
+            <p>
+              Round-the-clock assistance before, during, and after your trip for
+              peace of mind.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Secure Booking</h3>
+            <p>
+              Your safety and security are our top priorities with verified
+              partners and secure payments.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Services</div>
+          <h2 class="section-title">Services We Offer</h2>
+          <p class="section-subtitle">
+            Comprehensive travel services for a hassle-free experience
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-plane"></i>
+            </div>
+            <h3>Flight Booking</h3>
+            <p>
+              Best deals on domestic and international flights with flexible
+              options.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-hotel"></i>
+            </div>
+            <h3>Hotel Reservations</h3>
+            <p>Wide range of accommodations from budget to luxury hotels.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-passport"></i>
+            </div>
+            <h3>Visa Assistance</h3>
+            <p>Complete visa processing support with high approval rates.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Group Tours</h3>
+            <p>
+              Curated group tours with like-minded travelers and expert guides.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Testimonials</div>
+          <h2 class="section-title">What Our Travelers Say</h2>
+          <p class="section-subtitle">
+            Real experiences from our happy customers
+          </p>
+        </div>
+
+        <div class="testimonials-slider">
+          <div class="testimonial-card">
+            <img
+              src="https://randomuser.me/api/portraits/women/32.jpg"
+              alt="Sarah Johnson"
+              class="testimonial-avatar"
+            />
+            <p class="testimonial-text">
+              "Our honeymoon trip to Bali was absolutely magical! Grindstone
+              took care of every detail, from romantic dinners to private tours.
+              Highly recommended!"
+            </p>
+            <div class="testimonial-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="testimonial-author">Sarah Johnson</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="container">
+      <section class="cta">
+        <h2 class="cta-title">Ready for Your Next Adventure?</h2>
+        <p class="section-subtitle">
+          Don't wait any longer to explore the world. Let us help you create
+          unforgettable memories with our expertly crafted travel experiences.
+        </p>
+        <a href="#contact" class="btn btn-primary" style="margin-top: 30px">
+          <i class="fas fa-calendar-alt"></i> Plan Your Trip Today
+        </a>
+      </section>
+    </div>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Contact Us</div>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-subtitle">
+            Contact us for personalized travel planning and inquiries
+          </p>
+        </div>
+
+        <div class="contact-container">
+          <div class="contact-form">
+            <form id="inquiryForm">
+              <div class="form-group">
+                <input
+                  type="text"
+                  id="name"
+                  class="form-control"
+                  placeholder="Your Name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  placeholder="Email Address"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <select id="destination" class="form-control">
+                  <option value="">Select Destination</option>
+                  <option value="dubai">Dubai</option>
+                  <option value="turkey">Turkey</option>
+                  <option value="malaysia">Malaysia</option>
+                  <option value="hunza">Hunza Valley</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <textarea
+                  id="message"
+                  class="form-control"
+                  rows="5"
+                  placeholder="Your Message"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%">
+                <i class="fas fa-paper-plane"></i> Send Inquiry
+              </button>
+            </form>
+          </div>
+
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-phone-alt"></i>
+              </div>
+              <div class="contact-text">
+                <h3>Phone Number</h3>
+                <p>+1 (555) 123-4567</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fab fa-whatsapp"></i>
+              </div>
+              <div class="contact-text">
+                <h3>WhatsApp</h3>
+                <p>+1 (555) 987-6543</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-text">
+                <h3>Email Address</h3>
+                <p>info@grindstone.com</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="contact-text">
+                <h3>Office Address</h3>
+                <p>123 Travel Street, Adventure City, AC 12345</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-container">
+          <div class="footer-column">
+            <a
+              href="#"
+              class="logo"
+              style="margin-bottom: 25px; display: inline-block"
+            >
+              <i class="fas fa-mountain"></i> Grindstone
+            </a>
+            <p style="color: var(--gray); margin-bottom: 25px">
+              Making travel accessible, safe, and memorable for everyone since
+              2012.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-link">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#destinations">Destinations</a></li>
+              <li><a href="#packages">Packages</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Services</h3>
+            <ul class="footer-links">
+              <li><a href="#">Flight Booking</a></li>
+              <li><a href="#">Hotel Reservations</a></li>
+              <li><a href="#">Visa Assistance</a></li>
+              <li><a href="#">Group Tours</a></li>
+              <li><a href="#">Customized Trips</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Contact Info</h3>
+            <ul class="footer-links">
+              <li><i class="fas fa-phone-alt"></i> +1 (555) 123-4567</li>
+              <li><i class="fab fa-whatsapp"></i> +1 (555) 987-6543</li>
+              <li><i class="fas fa-envelope"></i> info@grindstone.com</li>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> Adventure City, AC 12345
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>
+            &copy; 2023 Grindstone. All rights reserved. |
+            <a href="#" style="color: var(--primary-yellow)">Privacy Policy</a>
+            |
+            <a href="#" style="color: var(--primary-yellow)"
+              >Terms of Service</a
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

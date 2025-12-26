@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grindstone Travel</title>
+     <link rel="icon" type="image/x-icon" href="/logo.png">
+    <link rel="stylesheet" href="contact.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+      <h3><i class="fas fa-check-circle"></i> Message Sent Successfully!</h3>
+      <p>
+        Thank you for contacting Grindstone Travel. We'll get back to you within
+        24 hours.
+      </p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div class="toast-content">
+            <h4>Added to Cart</h4>
+            <p id="toast-message">Item successfully added to your cart</p>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+          <i class="fas fa-plane logo-icon"></i> Grindstone
+        </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="service.html" class="nav-link">Services</a></li>
+                <!-- <li><a href="destination.html" class="nav-link">Destinations</a></li> -->
+                <li><a href="package.html" class="nav-link">Packages</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                
+                <!-- Navbar Icons -->
+                <div class="nav-icons">
+                    <div class="nav-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                        
+                        <!-- Cart Dropdown -->
+                        <div class="cart-dropdown" id="cartDropdown">
+                            <div class="cart-header">
+                                <h3>Your Cart</h3>
+                                <button class="btn-secondary" id="closeCart" style="padding: 8px 16px; font-size: 12px;">Close</button>
+                            </div>
+                            
+                            <div class="cart-items" id="cartItems">
+                                <!-- Cart items will be added here dynamically -->
+                                <div class="empty-cart-message" style="text-align: center; color: var(--gray); padding: 30px 0;">
+                                    <i class="fas fa-shopping-cart" style="font-size: 40px; margin-bottom: 15px; opacity: 0.3;"></i>
+                                    <p>Your cart is empty</p>
+                                </div>
+                            </div>
+                            
+                            <div class="cart-total">
+                                <span>Total:</span>
+                                <span class="amount" id="cartTotal">$0</span>
+                            </div>
+                            
+                            <div class="cart-actions">
+                                <button class="btn btn-secondary" id="viewCart">View Cart</button>
+                                <button class="btn btn-primary" id="checkoutBtn">Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-icon" id="profileIcon">
+                        <i class="fas fa-user-circle"></i>
+                        
+                        <!-- Profile Dropdown -->
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-header">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Avatar" class="profile-avatar" id="userAvatar">
+                                <div class="profile-info">
+                                    <h4 id="userName">Alex Johnson</h4>
+                                    <p id="userEmail">alex@example.com</p>
+                                </div>
+                            </div>
+                            
+                            <ul class="profile-menu">
+                                <li><a href="#"><i class="fas fa-user"></i> My Profile</a></li>
+                                <li><a href="#"><i class="fas fa-history"></i> Booking History</a></li>
+                                <li><a href="#"><i class="fas fa-heart"></i> Wishlist</a></li>
+                                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                            </ul>
+                            
+                            <button class="logout-btn" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </ul>
+        </div>
+    </header>
+    <!-- Contact Hero -->
+    <section class="contact-hero">
+      <div class="container">
+        <div class="contact-hero-content">
+          <h1 class="contact-hero-title">Contact <span>Us</span></h1>
+          <p class="contact-hero-text">
+            Let's Plan Your Next Journey. Have questions or ready to book your
+            trip? Our team is here to help you every step of the way.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Information Section -->
+    <section>
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Contact Information -->
+          <div class="contact-info-card">
+            <div class="contact-info-icon">
+              <i class="fas fa-comments"></i>
+            </div>
+            <h3 class="contact-info-title">Get in Touch</h3>
+            <div class="contact-info-content">
+              <p>
+                <i class="fas fa-map-marker-alt"></i>
+                <span
+                  ><strong>Address:</strong> 123 Adventure Street, Travel City,
+                  TC 12345</span
+                >
+              </p>
+              <p>
+                <i class="fas fa-phone-alt"></i>
+                <span><strong>Phone:</strong> +92 300 1234567</span>
+              </p>
+              <p>
+                <i class="fab fa-whatsapp"></i>
+                <span><strong>WhatsApp:</strong> +92 300 1234567</span>
+              </p>
+              <p>
+                <i class="fas fa-envelope"></i>
+                <span><strong>Email:</strong> info@grindstonetravel.com</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-card">
+            <h3 class="contact-form-title">Send Us a Message</h3>
+            <form id="contactForm">
+              <div class="form-group">
+                <label for="fullName" class="form-label">Full Name</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  class="form-control"
+                  placeholder="Enter your full name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  class="form-control"
+                  placeholder="Enter your phone number"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="destination" class="form-label"
+                  >Destination / Package</label
+                >
+                <select id="destination" class="form-control" required>
+                  <option value="" selected disabled>
+                    Select a destination or package
+                  </option>
+                  <option value="dubai">Dubai Getaway</option>
+                  <option value="hunza">Hunza Valley Tour</option>
+                  <option value="bali">Bali Honeymoon</option>
+                  <option value="turkey">Turkey Explorer</option>
+                  <option value="custom">Custom Trip</option>
+                  <option value="notsure">Not Sure Yet</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">Message</label>
+                <textarea
+                  id="message"
+                  class="form-control"
+                  placeholder="Tell us about your travel plans, questions, or requirements..."
+                  required
+                ></textarea>
+              </div>
+
+              <div
+                class="form-group"
+                style="text-align: center; margin-top: 40px"
+              >
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  style="width: 100%"
+                >
+                  <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Business Hours -->
+          <div class="hours-card">
+            <h3 class="hours-title">Working Hours</h3>
+            <ul class="hours-list">
+              <li>
+                <span class="day">Monday – Friday</span>
+                <span class="time">9:00 AM – 6:00 PM</span>
+              </li>
+              <li>
+                <span class="day">Saturday</span>
+                <span class="time">10:00 AM – 4:00 PM</span>
+              </li>
+              <li>
+                <span class="day">Sunday</span>
+                <span class="time">Closed</span>
+              </li>
+              <li>
+                <span class="day">Emergency Support</span>
+                <span class="time" style="color: var(--light)"
+                  >24/7 via WhatsApp</span
+                >
+              </li>
+            </ul>
+
+            <div style="text-align: center; margin-top: 30px">
+              <p style="color: var(--gray); font-size: 14px">
+                <i class="fas fa-info-circle"></i> For urgent matters outside
+                business hours, contact us via WhatsApp.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section style="padding-top: 0">
+      <div class="container">
+        <div class="map-section">
+          <div class="section-header">
+            <span class="section-label">Visit Us</span>
+            <h2 class="section-title">Our Office Location</h2>
+            <p class="section-subtitle">
+              Visit our office to discuss your travel plans in person with our
+              expert consultants.
+            </p>
+          </div>
+
+          <div class="map-container">
+            <div class="map-placeholder">
+              <i class="fas fa-map-marked-alt"></i>
+              <h3 style="margin-bottom: 10px">Grindstone Travel Office</h3>
+              <p
+                style="color: var(--gray); text-align: center; max-width: 500px"
+              >
+                123 Adventure Street, Travel City, TC 12345
+              </p>
+              <p
+                style="
+                  color: var(--gray);
+                  text-align: center;
+                  max-width: 500px;
+                  margin-top: 10px;
+                "
+              >
+                <i class="fas fa-info-circle"></i> Google Maps integration
+                available with API key
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Contact Us -->
+    <section style="padding-top: 0">
+      <div class="container">
+        <div class="why-contact-section">
+          <div class="section-header">
+            <span class="section-label">Why Contact Us</span>
+            <h2 class="section-title">Why Choose Our Support</h2>
+            <p class="section-subtitle">
+              We're committed to providing exceptional service and support
+              throughout your travel planning journey.
+            </p>
+          </div>
+
+          <div class="why-grid">
+            <div class="why-item">
+              <div class="why-icon">✔</div>
+              <h3 class="why-title">Fast Response</h3>
+              <p class="why-description">
+                We typically respond within 2 hours during business hours and 12
+                hours maximum.
+              </p>
+            </div>
+
+            <div class="why-item">
+              <div class="why-icon">👨‍✈️</div>
+              <h3 class="why-title">Expert Travel Assistance</h3>
+              <p class="why-description">
+                Our team consists of experienced travel consultants with
+                first-hand destination knowledge.
+              </p>
+            </div>
+
+            <div class="why-item">
+              <div class="why-icon">✨</div>
+              <h3 class="why-title">Personalized Travel Solutions</h3>
+              <p class="why-description">
+                We tailor every itinerary to match your preferences, budget, and
+                travel style.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="padding-top: 0">
+      <div class="container">
+        <div class="cta-section">
+          <h2 class="cta-title">Start your journey today</h2>
+          <p class="cta-text">
+            Don't wait to explore the world. Contact us now to begin planning
+            your dream vacation with expert guidance every step of the way.
+          </p>
+          <div class="cta-buttons">
+            <a href="packages.html" class="btn btn-primary">
+              <i class="fas fa-suitcase-rolling"></i> Plan Your Trip
+            </a>
+            <a href="tel:+923001234567" class="btn btn-secondary">
+              <i class="fas fa-calendar-check"></i> Book Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-container">
+          <div class="footer-column">
+            <a
+              href="index.html"
+              class="logo"
+              style="margin-bottom: 25px; display: inline-block"
+            >
+              <i class="fas fa-mountain"></i> Grindstone
+            </a>
+            <p style="color: var(--gray); margin-bottom: 25px">
+              Making travel accessible, safe, and memorable for everyone since
+              2012.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-link">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="https://wa.me/923001234567" class="social-link">
+                <i class="fab fa-whatsapp"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="destinations.html">Destinations</a></li>
+              <li><a href="packages.html">Packages</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Contact Info</h3>
+            <ul class="footer-links">
+              <li><i class="fas fa-phone-alt"></i> +92 300 1234567</li>
+              <li><i class="fab fa-whatsapp"></i> +92 300 1234567</li>
+              <li><i class="fas fa-envelope"></i> info@grindstone.com</li>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> Adventure City, AC 12345
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Emergency Contact</h3>
+            <ul class="footer-links">
+              <li><i class="fas fa-phone-alt"></i> +92 300 9876543</li>
+              <li><i class="fas fa-clock"></i> 24/7 Support</li>
+              <li><i class="fas fa-headset"></i> WhatsApp Preferred</li>
+              <li><i class="fas fa-globe"></i> Available Worldwide</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>
+            &copy; 2023 Grindstone Travel. All rights reserved. |
+            <a href="#" style="color: var(--primary-yellow)">Privacy Policy</a>
+            |
+            <a href="#" style="color: var(--primary-yellow)"
+              >Terms of Service</a
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="contact.js"></script>
+  </body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grindstone Travel</title>
+     <link rel="icon" type="image/x-icon" href="/logo.png">
+    <link rel="stylesheet" href="service.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+     <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div class="toast-content">
+            <h4>Added to Cart</h4>
+            <p id="toast-message">Item successfully added to your cart</p>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+          <i class="fas fa-plane logo-icon"></i> Grindstone
+        </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="service.html" class="nav-link active">Services</a></li>
+                <!-- <li><a href="destination.html" class="nav-link">Destinations</a></li> -->
+                <li><a href="package.html" class="nav-link">Packages</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                
+                <!-- Navbar Icons -->
+                <div class="nav-icons">
+                    <div class="nav-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                        
+                        <!-- Cart Dropdown -->
+                        <div class="cart-dropdown" id="cartDropdown">
+                            <div class="cart-header">
+                                <h3>Your Cart</h3>
+                                <button class="btn-secondary" id="closeCart" style="padding: 8px 16px; font-size: 12px;">Close</button>
+                            </div>
+                            
+                            <div class="cart-items" id="cartItems">
+                                <!-- Cart items will be added here dynamically -->
+                                <div class="empty-cart-message" style="text-align: center; color: var(--gray); padding: 30px 0;">
+                                    <i class="fas fa-shopping-cart" style="font-size: 40px; margin-bottom: 15px; opacity: 0.3;"></i>
+                                    <p>Your cart is empty</p>
+                                </div>
+                            </div>
+                            
+                            <div class="cart-total">
+                                <span>Total:</span>
+                                <span class="amount" id="cartTotal">$0</span>
+                            </div>
+                            
+                            <div class="cart-actions">
+                                <button class="btn btn-secondary" id="viewCart">View Cart</button>
+                                <button class="btn btn-primary" id="checkoutBtn">Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-icon" id="profileIcon">
+                        <i class="fas fa-user-circle"></i>
+                        
+                        <!-- Profile Dropdown -->
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-header">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Avatar" class="profile-avatar" id="userAvatar">
+                                <div class="profile-info">
+                                    <h4 id="userName">Alex Johnson</h4>
+                                    <p id="userEmail">alex@example.com</p>
+                                </div>
+                            </div>
+                            
+                            <ul class="profile-menu">
+                                <li><a href="#"><i class="fas fa-user"></i> My Profile</a></li>
+                                <li><a href="#"><i class="fas fa-history"></i> Booking History</a></li>
+                                <li><a href="#"><i class="fas fa-heart"></i> Wishlist</a></li>
+                                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                            </ul>
+                            
+                            <button class="logout-btn" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Services Hero -->
+    <section class="services-hero">
+      <div class="container">
+        <div class="services-hero-content">
+          <h1 class="services-hero-title">Our <span>Services</span></h1>
+          <p class="services-hero-text">
+            Complete travel solutions designed for comfort, convenience, and
+            unforgettable experiences. We handle every detail so you can focus
+            on making memories.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Offer -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">What We Offer</span>
+          <h2 class="section-title">Complete Travel Solutions</h2>
+          <p class="section-subtitle">
+            We provide end-to-end travel services tailored to your needs,
+            ensuring a seamless and memorable journey from start to finish.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Flight Booking -->
+          <div class="service-card">
+            <div class="service-icon">✈️</div>
+            <h3 class="service-title">Flight Booking</h3>
+            <p class="service-description">
+              Easy and affordable domestic & international flight bookings with
+              trusted airlines. We find the best routes and prices for your
+              travel needs.
+            </p>
+          </div>
+
+          <!-- Hotel Reservations -->
+          <div class="service-card">
+            <div class="service-icon">🏨</div>
+            <h3 class="service-title">Hotel Reservations</h3>
+            <p class="service-description">
+              Comfortable hotels and resorts at the best prices, from budget to
+              luxury stays. We ensure quality accommodations that match your
+              preferences.
+            </p>
+          </div>
+
+          <!-- Tour Packages -->
+          <div class="service-card">
+            <div class="service-icon">🗺️</div>
+            <h3 class="service-title">Tour Packages</h3>
+            <p class="service-description">
+              Carefully planned local and international tour packages for
+              families, couples, and groups. All-inclusive itineraries covering
+              the best attractions.
+            </p>
+          </div>
+
+          <!-- Visa Assistance -->
+          <div class="service-card">
+            <div class="service-icon">🛂</div>
+            <h3 class="service-title">Visa Assistance</h3>
+            <p class="service-description">
+              Hassle-free visa processing with expert guidance and complete
+              documentation support. We simplify the complex visa application
+              process.
+            </p>
+          </div>
+
+          <!-- Group & Corporate Tours -->
+          <div class="service-card">
+            <div class="service-icon">👥</div>
+            <h3 class="service-title">Group & Corporate Tours</h3>
+            <p class="service-description">
+              Customized travel solutions for corporate trips, educational
+              tours, and group travel. Special rates and tailored experiences
+              for larger groups.
+            </p>
+          </div>
+
+          <!-- Customized Travel Plans -->
+          <div class="service-card">
+            <div class="service-icon">🧭</div>
+            <h3 class="service-title">Customized Travel Plans</h3>
+            <p class="service-description">
+              Personalized itineraries designed according to your budget,
+              interests, and travel goals. Your dream trip, crafted exactly as
+              you envision it.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Our Services Stand Out -->
+    <section>
+      <div class="container">
+        <div class="why-choose-us">
+          <div class="section-header">
+            <span class="section-label">Why Choose Us</span>
+            <h2 class="section-title">Why Our Services Stand Out</h2>
+            <p class="section-subtitle">
+              We go beyond standard travel services to deliver exceptional
+              experiences with unmatched value and support.
+            </p>
+          </div>
+
+          <div class="why-grid">
+            <div class="why-item">
+              <div class="why-icon">✔</div>
+              <h3 class="why-title">Affordable & Transparent Pricing</h3>
+              <p class="why-description">
+                No hidden costs, clear breakdowns, and competitive rates for all
+                services.
+              </p>
+            </div>
+
+            <div class="why-item">
+              <div class="why-icon">🤝</div>
+              <h3 class="why-title">Trusted Travel Partners</h3>
+              <p class="why-description">
+                Established relationships with airlines, hotels, and local
+                guides worldwide.
+              </p>
+            </div>
+
+            <div class="why-item">
+              <div class="why-icon">📞</div>
+              <h3 class="why-title">24/7 Customer Support</h3>
+              <p class="why-description">
+                Round-the-clock assistance during your travels, no matter where
+                you are.
+              </p>
+            </div>
+
+            <div class="why-item">
+              <div class="why-icon">🔒</div>
+              <h3 class="why-title">Safe & Secure Booking</h3>
+              <p class="why-description">
+                Secure payment processing and data protection for your peace of
+                mind.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="padding-top: 0">
+      <div class="container">
+        <div class="cta-section">
+          <h2 class="cta-title">Plan your journey with us today</h2>
+          <p class="cta-text">
+            Ready to embark on your next adventure? Our travel experts are here
+            to help you create the perfect itinerary tailored to your
+            preferences and budget.
+          </p>
+          <div class="cta-buttons">
+            <a href="contact.html" class="btn btn-primary">
+              <i class="fas fa-calendar-check"></i> Get Started
+            </a>
+            <a href="contact.html" class="btn btn-secondary">
+              <i class="fas fa-headset"></i> Contact Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-container">
+          <div class="footer-column">
+            <a
+              href="index.html"
+              class="logo"
+              style="margin-bottom: 25px; display: inline-block"
+            >
+              <i class="fas fa-mountain"></i> Grindstone
+            </a>
+            <p style="color: var(--gray); margin-bottom: 25px">
+              Making travel accessible, safe, and memorable for everyone since
+              2012.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-link">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="destinations.html">Destinations</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="packages.html">Packages</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Our Services</h3>
+            <ul class="footer-links">
+              <li><a href="services.html">Flight Booking</a></li>
+              <li><a href="services.html">Hotel Reservations</a></li>
+              <li><a href="services.html">Tour Packages</a></li>
+              <li><a href="services.html">Visa Assistance</a></li>
+              <li><a href="services.html">Customized Plans</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Contact Info</h3>
+            <ul class="footer-links">
+              <li><i class="fas fa-phone-alt"></i> +1 (555) 123-4567</li>
+              <li><i class="fab fa-whatsapp"></i> +1 (555) 987-6543</li>
+              <li><i class="fas fa-envelope"></i> info@grindstone.com</li>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> Adventure City, AC 12345
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>
+            &copy; 2023 Grindstone Travel. All rights reserved. |
+            <a href="#" style="color: var(--primary-yellow)">Privacy Policy</a>
+            |
+            <a href="#" style="color: var(--primary-yellow)"
+              >Terms of Service</a
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="service.js"></script>
+  </body>
+</html>

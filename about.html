@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grindstone Travel</title>
+     <link rel="icon" type="image/x-icon" href="/logo.png">
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+   <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div class="toast-content">
+            <h4>Added to Cart</h4>
+            <p id="toast-message">Item successfully added to your cart</p>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+             <a href="index.html" class="logo">
+          <i class="fas fa-plane logo-icon"></i> Grindstone
+        </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link active">About</a></li>
+                <li><a href="service.html" class="nav-link">Services</a></li>
+                <!-- <li><a href="destination.html" class="nav-link">Destinations</a></li> -->
+                <li><a href="package.html" class="nav-link">Packages</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                
+                <!-- Navbar Icons -->
+                <div class="nav-icons">
+                    <div class="nav-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                        
+                        <!-- Cart Dropdown -->
+                        <div class="cart-dropdown" id="cartDropdown">
+                            <div class="cart-header">
+                                <h3>Your Cart</h3>
+                                <button class="btn-secondary" id="closeCart" style="padding: 8px 16px; font-size: 12px;">Close</button>
+                            </div>
+                            
+                            <div class="cart-items" id="cartItems">
+                                <!-- Cart items will be added here dynamically -->
+                                <div class="empty-cart-message" style="text-align: center; color: var(--gray); padding: 30px 0;">
+                                    <i class="fas fa-shopping-cart" style="font-size: 40px; margin-bottom: 15px; opacity: 0.3;"></i>
+                                    <p>Your cart is empty</p>
+                                </div>
+                            </div>
+                            
+                            <div class="cart-total">
+                                <span>Total:</span>
+                                <span class="amount" id="cartTotal">$0</span>
+                            </div>
+                            
+                            <div class="cart-actions">
+                                <button class="btn btn-secondary" id="viewCart">View Cart</button>
+                                <button class="btn btn-primary" id="checkoutBtn">Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-icon" id="profileIcon">
+                        <i class="fas fa-user-circle"></i>
+                        
+                        <!-- Profile Dropdown -->
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-header">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Avatar" class="profile-avatar" id="userAvatar">
+                                <div class="profile-info">
+                                    <h4 id="userName">Alex Johnson</h4>
+                                    <p id="userEmail">alex@example.com</p>
+                                </div>
+                            </div>
+                            
+                            <ul class="profile-menu">
+                                <li><a href="#"><i class="fas fa-user"></i> My Profile</a></li>
+                                <li><a href="#"><i class="fas fa-history"></i> Booking History</a></li>
+                                <li><a href="#"><i class="fas fa-heart"></i> Wishlist</a></li>
+                                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                            </ul>
+                            
+                            <button class="logout-btn" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </ul>
+        </div>
+    </header>
+
+    <!-- About Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content">
+                <h1 class="about-hero-title">About <span>Us</span></h1>
+                <div class="about-hero-subtitle">Your Trusted Travel Partner</div>
+                <p class="about-hero-text">
+                    We create unforgettable travel experiences by offering carefully planned tours, personalized services, and complete travel solutions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Are -->
+    <section>
+        <div class="container">
+            <div class="content-with-image">
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Travel Team">
+                    <div class="content-image-overlay"></div>
+                </div>
+                
+                <div class="content-text-side">
+                    <h2 class="content-title">
+                        <i class="fas fa-users"></i> Who We Are
+                    </h2>
+                    <p class="content-text">
+                        We are a passionate travel company dedicated to helping travelers explore the world with ease and confidence. From dream vacations to business trips, we provide reliable and affordable travel solutions tailored to your needs.
+                    </p>
+                    <p class="content-text">
+                        Our team of experienced travel experts works tirelessly to ensure every journey is memorable, safe, and perfectly suited to your preferences. Founded in 2012, Grindstone Travel has grown from a small startup to a trusted name in the travel industry.
+                    </p>
+                    <p class="content-text">
+                        We believe that travel has the power to transform lives, broaden perspectives, and create lasting memories. That's why we're committed to making exceptional travel experiences accessible to everyone.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Mission & Vision -->
+    <section style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.05) 0%, transparent 100%);">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Our Purpose</div>
+                <h2 class="section-title">Mission & Vision</h2>
+                <p class="section-subtitle">Guiding principles that drive our commitment to excellence</p>
+            </div>
+            
+            <div class="mission-vision-grid">
+                <div class="mv-card">
+                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Mission" class="mv-image">
+                    <div class="mv-content">
+                        <h3 class="mv-title">
+                            <i class="fas fa-bullseye"></i> Our Mission
+                        </h3>
+                        <p class="content-text">
+                            Our mission is to make travel simple, enjoyable, and accessible for everyone by delivering high-quality services, transparent pricing, and exceptional customer support. We believe that everyone deserves to experience the joy of travel without the stress of planning and logistics.
+                        </p>
+                        <p class="content-text">
+                            We're committed to breaking down barriers to travel and creating seamless experiences that empower people to explore the world with confidence.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="mv-card">
+                    <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Vision" class="mv-image">
+                    <div class="mv-content">
+                        <h3 class="mv-title">
+                            <i class="fas fa-eye"></i> Our Vision
+                        </h3>
+                        <p class="content-text">
+                            To become a trusted travel brand known for excellence, innovation, and unforgettable journeys across the globe. We envision a world where travel barriers are eliminated, and people can explore diverse cultures and destinations with confidence and ease.
+                        </p>
+                        <p class="content-text">
+                            We aim to be at the forefront of travel innovation, leveraging technology and local expertise to create transformative experiences that enrich lives and connect cultures.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Offer -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Services</div>
+                <h2 class="section-title">What We Offer</h2>
+                <p class="section-subtitle">Comprehensive travel solutions for all your needs</p>
+            </div>
+            
+            <div class="offerings-grid">
+                <div class="offering-card">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Tours" class="offering-image">
+                    <div class="offering-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <div class="offering-content">
+                        <h3>Domestic & International Tours</h3>
+                        <p>Curated tours to both local destinations and exotic international locations with expert guides.</p>
+                    </div>
+                </div>
+                
+                <div class="offering-card">
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1520&q=80" alt="Custom Packages" class="offering-image">
+                    <div class="offering-icon">
+                        <i class="fas fa-suitcase"></i>
+                    </div>
+                    <div class="offering-content">
+                        <h3>Customized Travel Packages</h3>
+                        <p>Personalized itineraries tailored to your preferences, budget, and schedule.</p>
+                    </div>
+                </div>
+                
+                <div class="offering-card">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1474&q=80" alt="Flights & Hotels" class="offering-image">
+                    <div class="offering-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <div class="offering-content">
+                        <h3>Flight & Hotel Bookings</h3>
+                        <p>Best deals on flights and accommodations with our global partnerships.</p>
+                    </div>
+                </div>
+                
+                <div class="offering-card">
+                    <img src="https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Visa Assistance" class="offering-image">
+                    <div class="offering-icon">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <div class="offering-content">
+                        <h3>Visa Assistance</h3>
+                        <p>Complete visa processing support with expert guidance for all countries.</p>
+                    </div>
+                </div>
+                
+                <div class="offering-card">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Group Tours" class="offering-image">
+                    <div class="offering-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="offering-content">
+                        <h3>Group & Corporate Tours</h3>
+                        <p>Specialized packages for group travel, team building, and corporate events.</p>
+                    </div>
+                </div>
+                
+                <div class="offering-card">
+                    <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Transport" class="offering-image">
+                    <div class="offering-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="offering-content">
+                        <h3>Transport & Transfers</h3>
+                        <p>Seamless airport transfers and local transportation arrangements worldwide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.05) 0%, transparent 100%);">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Advantages</div>
+                <h2 class="section-title">Why Choose Us</h2>
+                <p class="section-subtitle">Discover what sets us apart in the travel industry</p>
+            </div>
+            
+            <div class="why-choose-grid">
+                <div class="reason-card">
+                    <div class="reason-icon">
+                        <i class="fas fa-user-tie"></i>
+                        <h3 class="reason-title">Experienced Travel Experts</h3>
+                    </div>
+                    <p>Our team consists of seasoned travel professionals with years of industry experience and destination knowledge. We've explored the world ourselves, so we know what makes a trip truly memorable.</p>
+                </div>
+                
+                <div class="reason-card">
+                    <div class="reason-icon">
+                        <i class="fas fa-tags"></i>
+                        <h3 class="reason-title">Affordable & Flexible Packages</h3>
+                    </div>
+                    <p>We offer competitive pricing with flexible payment options and customizable packages to fit any budget. No hidden fees, just transparent pricing for the experiences you want.</p>
+                </div>
+                
+                <div class="reason-card">
+                    <div class="reason-icon">
+                        <i class="fas fa-headset"></i>
+                        <h3 class="reason-title">24/7 Customer Support</h3>
+                    </div>
+                    <p>Round-the-clock assistance before, during, and after your trip for complete peace of mind. Wherever you are in the world, we're just a call or message away.</p>
+                </div>
+                
+                <div class="reason-card">
+                    <div class="reason-icon">
+                        <i class="fas fa-handshake"></i>
+                        <h3 class="reason-title">Trusted Partners Worldwide</h3>
+                    </div>
+                    <p>We collaborate with verified hotels, airlines, and local operators to ensure quality and reliability. Our network spans across 50+ countries with carefully vetted partners.</p>
+                </div>
+                
+                <div class="reason-card">
+                    <div class="reason-icon">
+                        <i class="fas fa-heart"></i>
+                        <h3 class="reason-title">Customer-Focused Approach</h3>
+                    </div>
+                    <p>Your satisfaction is our priority. We listen to your needs and tailor our services accordingly. Every itinerary is crafted with your preferences in mind.</p>
+                </div>
+                
+                <div class="reason-card">
+                    <div class="reason-icon">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3 class="reason-title">Safety & Security First</h3>
+                    </div>
+                    <p>We prioritize your safety with verified partners, travel insurance options, and emergency support. Your wellbeing is our top concern throughout your journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Principles</div>
+                <h2 class="section-title">Our Values</h2>
+                <p class="section-subtitle">The core principles that guide everything we do</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Customer Satisfaction</h3>
+                    <p>We measure our success by the smiles of our customers and their desire to travel with us again. Your happiness is our greatest achievement.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Honesty & Transparency</h3>
+                    <p>Clear communication, honest pricing, and no hidden fees. What you see is what you get, with complete transparency in all our dealings.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Quality & Reliability</h3>
+                    <p>We maintain high standards in every service we offer and every partnership we build. Consistency and reliability define our brand.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <h3>Passion for Travel</h3>
+                    <p>Our team shares a genuine love for exploration and a desire to share that passion with others. We believe travel transforms lives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet Our Team -->
+    <section style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.05) 0%, transparent 100%);">
+        <div class="container team-section">
+            <div class="section-header">
+                <div class="section-label">Team</div>
+                <h2 class="section-title">Meet Our Travel Experts</h2>
+                <p class="section-subtitle">The passionate professionals behind your perfect journeys</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Alex Johnson" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">Alex Johnson</h3>
+                        <div class="team-role">Founder & CEO</div>
+                        <p>With 15+ years in travel industry, Alex founded Grindstone with a vision to make travel accessible to everyone.</p>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsEs5D_7nt8jPh3gStaP8Qs6cIJ-yy8xWJuQ&s" alt="Sarah Williams" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">Sarah Williams</h3>
+                        <div class="team-role">Head of Operations</div>
+                        <p>Sarah ensures every trip runs smoothly with her exceptional organizational skills and attention to detail.</p>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Michael Chen" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">Michael Chen</h3>
+                        <div class="team-role">Travel Experience Manager</div>
+                        <p>Michael designs unique travel experiences based on his extensive knowledge of 40+ countries.</p>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Priya Sharma" class="team-image">
+                    <div class="team-info">
+                        <h3 class="team-name">Priya Sharma</h3>
+                        <div class="team-role">Customer Success Director</div>
+                        <p>Priya leads our customer support team, ensuring every traveler receives exceptional service.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section>
+        <div class="container">
+            <div class="cta-section">
+                <h2 class="cta-title">Ready to Start Your Journey?</h2>
+                <p class="cta-text">
+                    Join thousands of satisfied travelers who have experienced the world with Grindstone. Let us help you create memories that will last a lifetime.
+                </p>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <a href="contact.html" class="btn btn-primary">
+                        <i class="fas fa-calendar-check"></i> Book Your Trip
+                    </a>
+                    <a href="packages.html" class="btn btn-secondary">
+                        <i class="fas fa-map-marked-alt"></i> Explore Packages
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <a href="index.html" class="logo" style="margin-bottom: 25px; display: inline-block;">
+                        <i class="fas fa-mountain"></i> Grindstone
+                    </a>
+                    <p style="color: var(--gray); margin-bottom: 25px;">Making travel accessible, safe, and memorable for everyone since 2012.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="packages.html">Packages</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Flight Booking</a></li>
+                        <li><a href="#">Hotel Reservations</a></li>
+                        <li><a href="#">Visa Assistance</a></li>
+                        <li><a href="#">Group Tours</a></li>
+                        <li><a href="#">Customized Trips</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone-alt"></i> +1 (555) 123-4567</li>
+                        <li><i class="fab fa-whatsapp"></i> +1 (555) 987-6543</li>
+                        <li><i class="fas fa-envelope"></i> info@grindstone.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Adventure City, AC 12345</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Grindstone Travel. All rights reserved. | <a href="#" style="color: var(--primary-yellow);">Privacy Policy</a> | <a href="#" style="color: var(--primary-yellow);">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="about.js"></script>
+</body>
+</html>
